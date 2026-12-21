@@ -1,37 +1,30 @@
-// Lista de pedidos de la tienda
+const ESTADOS_VALIDOS = ["Pendiente", "En preparación", "Enviado", "Entregado", "Cancelado"];
+
 const pedidos = [
-    {
-        id: 1,
-        cliente: "Juan Pérez",
-        producto: "Teclado",
-        estado: "Pendiente"
-    },
-    {
-        id: 2,
-        cliente: "María López",
-        producto: "Mouse",
-        estado: "En preparación"
-    }
+    { id: 1, cliente: "Juan Pérez", producto: "Teclado", estado: "Pendiente" },
+    { id: 2, cliente: "María López", producto: "Mouse", estado: "En preparación" }
 ];
 
-// Mostrar todos los pedidos
 function mostrarPedidos() {
-    return pedidos;
+    return [...pedidos];
 }
 
-// Buscar un pedido por su identificador
 function buscarPedido(id) {
     return pedidos.find(pedido => pedido.id === id);
 }
 
-// Actualizar el estado de un pedido
 function actualizarEstado(id, nuevoEstado) {
-    const pedido = buscarPedido(id);
-
-    if (pedido) {
-        pedido.estado = nuevoEstado;
-        return "Estado actualizado correctamente";
+    if (!ESTADOS_VALIDOS.includes(nuevoEstado)) {
+        throw new Error("Estado no válido: " + nuevoEstado);
     }
+    const pedido = buscarPedido(id);
+    if (!pedido) {
+        throw new Error("Pedido no encontrado");
+    }
+    pedido.estado = nuevoEstado;
+    return pedido;
+}
 
-    return "Pedido no encontrado";
+if (typeof module !== "undefined") {
+    module.exports = { mostrarPedidos, buscarPedido, actualizarEstado };
 }
